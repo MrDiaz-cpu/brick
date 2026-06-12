@@ -23,9 +23,9 @@ const BRICK_H = 18;
 const BRICK_GAP = 6;
 let bricks = [];
 const brick_colors = [
-  { value: "red", weight: 3 },
+  { value: "red", weight: 4 },
   { value: "pink", weight: 2 },
-  { value: "green", weight: 3 },
+  { value: "green", weight: 2 },
   { value: "normal", weight: 5 },
 ];
 
@@ -100,7 +100,7 @@ function brickCollision(brick) {
     teleport();
   } else if (brick.color === "green") {
     score = score + 5;
-    ballSpeedY = -ballSpeedY * 0.7;
+    ballSpeedY = -ballSpeedY * 0.6;
   } else {
     score = score + 1;
     ballSpeedY = -ballSpeedY;
