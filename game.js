@@ -91,7 +91,7 @@ function brickCollision(brick) {
   } else if (brick.color === "pink") {
     score = score + 10;
     teleport();
-  } else if (ball.color === "green") {
+  } else if (brick.color === "green") {
     score = score + 5;
     ballSpeedY = -ballSpeedY / 4;
   } else {
