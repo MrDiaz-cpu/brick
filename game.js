@@ -128,7 +128,7 @@ function teleport() {
     }
     isSafe = true;
   }
-
+  ballSpeedY = -ballSpeedY;
   ballX = ranX;
   ballY = ranY;
 }
