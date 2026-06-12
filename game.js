@@ -190,6 +190,9 @@ function playGame() {
     }
   }
 
+  if (ballSpeedY === 0) {
+    ballSpeedY = -6;
+  }
   //score
   fill("#ffffff");
   stroke("#ece4d2");
