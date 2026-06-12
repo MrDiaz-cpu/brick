@@ -1,7 +1,3 @@
-// ============================
-// Brick Breaker
-// ===========================
-
 // Ball
 const BALL_SIZE = 14;
 let ballX = 240;
@@ -82,9 +78,9 @@ function colorBrick(b) {
     return "#c2c395";
   }
 }
-
 function brickCollision(brick) {
   brick.alive = false;
+  ballSpeedX = -ballSpeedX;
   if (brick.color === "red") {
     score = score + 67;
     ballSpeedY = -ballSpeedY * 1.2;
@@ -93,25 +89,37 @@ function brickCollision(brick) {
     teleport();
   } else if (brick.color === "green") {
     score = score + 5;
-    ballSpeedY = -ballSpeedY / 4;
+    ballSpeedY = -ballSpeedY * 0.7;
   } else {
     score = score + 1;
     ballSpeedY = -ballSpeedY;
   }
 }
 function teleport() {
-  let ranX = Math.floor(Math.random() * 481);
-  let ranY = Math.floor(Math.random() * 360);
-  for (brick of bricks) {
-    if (brick.alive) {
-      if (brick.x !== ranX && brick.y !== ranY) {
-        ballX = ranX;
-        ballY = ranY;
-      } else {
-        teleport();
+  let ranX, ranY;
+  let isSafe = false;
+
+  while (!isSafe) {
+    ranX = Math.floor(Math.random() * (width - BALL_SIZE)) + BALL_SIZE / 2;
+    ranY = Math.floor(Math.random() * (PADDLE_Y - 50));
+
+    for (let brickt of bricks) {
+      if (brickt.alive) {
+        if (
+          ranX > brickt.x &&
+          ranX < brickt.x + BRICK_W &&
+          ranY > brickt.y &&
+          ranY < brickt.y + BRICK_H
+        ) {
+          break;
+        }
       }
     }
+    isSafe = true;
   }
+
+  ballX = ranX;
+  ballY = ranY;
 }
 function playGame() {
   // Draw the Bricks
@@ -121,10 +129,10 @@ function playGame() {
       rect(brick.x, brick.y, BRICK_W, BRICK_H);
 
       if (
-        ballX > brick.x &&
-        ballX < brick.x + BRICK_W &&
-        ballY > brick.y &&
-        ballY < brick.y + BRICK_H
+        ballX >= brick.x &&
+        ballX <= brick.x + BRICK_W &&
+        ballY >= brick.y &&
+        ballY <= brick.y + BRICK_H
       ) {
         brickCollision(brick);
       }
@@ -136,7 +144,7 @@ function playGame() {
   noStroke();
   circle(ballX, ballY, BALL_SIZE);
 
-  trailEffect();
+  //trailEffect();
 
   if (ballX < BALL_SIZE / 2 || ballX > width - BALL_SIZE / 2) {
     ballSpeedX = -ballSpeedX;
