@@ -22,12 +22,23 @@ const BRICK_W = 52;
 const BRICK_H = 18;
 const BRICK_GAP = 6;
 let bricks = [];
-const brick_colors = ["red", "pink", "green", "normal"];
+const brick_colors = [
+  { value: "red", weight: 3 },
+  { value: "pink", weight: 2 },
+  { value: "green", weight: 3 },
+  { value: "normal", weight: 5 },
+];
 
 let score = 0;
 
 let gameState = "playing";
 let lives = 3;
+
+function colorRandomizer(colors) {
+  const total = colors.reduce((sum, col) => sum + col.weight, 0);
+  let r = Math.random() * total;
+  return colors.find((col) => (r -= col.weight) < 0).value;
+}
 
 function setup() {
   createCanvas(480, 360).parent("game");
@@ -39,7 +50,7 @@ function setup() {
         x: 11 + col * (BRICK_W + BRICK_GAP),
         y: 40 + row * (BRICK_H + BRICK_GAP),
         alive: true,
-        color: brick_colors[Math.floor(Math.random() * brick_colors.length)],
+        color: colorRandomizer(brick_colors),
       });
     }
   }
